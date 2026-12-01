@@ -61,7 +61,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px
 
 /* HERO */
 #hero{position:relative;min-height:100svh;display:grid;align-items:end;padding:120px 0 60px;overflow:hidden;isolation:isolate}
-.n65{position:absolute;right:-3vw;top:8%;font-family:var(--hd);font-weight:900;font-size:clamp(260px,46vw,720px);line-height:.8;z-index:-1;color:transparent;-webkit-text-stroke:2px #243248;user-select:none;transition:transform .2s ease-out}
+.n65{position:absolute;right:-3vw;top:8%;font-family:var(--hd);font-weight:900;font-size:clamp(260px,46vw,720px);line-height:.8;z-index:-1;color:transparent;-webkit-text-stroke:2px #243248;user-select:none}
 .n65::after{content:"65";position:absolute;inset:0;-webkit-text-stroke:0;background:linear-gradient(100deg,transparent 0 30%,rgba(47,107,255,.5) 50%,transparent 70% 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 5s 1.6s ease-in-out infinite}
 @keyframes sweep{from{background-position:130% 0}to{background-position:-60% 0}}
 .road{position:absolute;left:0;right:0;bottom:21%;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 40px,transparent 40px 90px);z-index:-1;animation:road .7s linear 3 forwards}
@@ -442,12 +442,71 @@ const io2=new IntersectionObserver(es=>es.forEach(e=>{
   else e.target.classList.remove("show");
 }),{threshold:.15,rootMargin:"0px 0px -60px 0px"});
 document.querySelectorAll(".reveal").forEach(el=>io2.observe(el));
-/* pointer glow */
+/* movimiento del "65": mouse, dedo y sensor del celular */
+const n65el=$("#n65");
 const fine=matchMedia("(pointer:fine)").matches;
 const coarse=matchMedia("(pointer:coarse)").matches;
-addEventListener("pointermove",e=>{document.documentElement.style.setProperty("--x",e.clientX+"px");document.documentElement.style.setProperty("--y",e.clientY+"px");
-if(fine && $("#n65"))$("#n65").style.transform=`translate(${(e.clientX/innerWidth-.5)*-30}px,${(e.clientY/innerHeight-.5)*-20}px)`});
-if(coarse){addEventListener("touchmove",e=>{const t=e.touches[0];if(t&&$("#n65"))$("#n65").style.transform=`translate(${(t.clientX/innerWidth-.5)*-20}px,${(t.clientY/innerHeight-.5)*-15}px)`},{passive:true})}
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+let t65={x:0,y:0},t65goal={x:0,y:0},t65raf=0;
+function move65(x,y){
+  t65goal.x=x;t65goal.y=y;
+  if(!t65raf)t65raf=requestAnimationFrame(step65);
+}
+function step65(){
+  t65raf=0;
+  t65.x+=(t65goal.x-t65.x)*.16;
+  t65.y+=(t65goal.y-t65.y)*.16;
+  if(n65el)n65el.style.transform=`translate(${t65.x.toFixed(2)}px,${t65.y.toFixed(2)}px)`;
+  if(Math.abs(t65goal.x-t65.x)>.08||Math.abs(t65goal.y-t65.y)>.08){
+    t65raf=requestAnimationFrame(step65);
+  }else{
+    t65.x=t65goal.x;t65.y=t65goal.y;
+    if(n65el)n65el.style.transform=`translate(${t65.x}px,${t65.y}px)`;
+  }
+}
+addEventListener("pointermove",e=>{
+  document.documentElement.style.setProperty("--x",e.clientX+"px");
+  document.documentElement.style.setProperty("--y",e.clientY+"px");
+  if(fine) move65(-(e.clientX/innerWidth-.5)*30,-(e.clientY/innerHeight-.5)*20);
+},{passive:true});
+if(coarse){
+  addEventListener("touchmove",e=>{
+    const t=e.touches[0];
+    if(t) move65(-(t.clientX/innerWidth-.5)*20,-(t.clientY/innerHeight-.5)*15);
+  },{passive:true});
+}
+/* sensor de orientación: el "65" sigue la inclinación del celular */
+let oriBase=null,oriArmed=false;
+function onOrient(e){
+  if(e.beta==null&&e.gamma==null) return;
+  const beta=e.beta||0,gamma=e.gamma||0;
+  if(!oriBase) oriBase={beta,gamma};
+  const dx=clamp((gamma-oriBase.gamma)/32,-1,1);
+  const dy=clamp((beta-oriBase.beta)/32,-1,1);
+  move65(-dx*28,-dy*22);
+}
+function armOrientation(){
+  if(oriArmed) return;
+  oriArmed=true;
+  addEventListener("deviceorientation",onOrient,{passive:true});
+}
+(function initOrientation(){
+  if(!coarse||typeof DeviceOrientationEvent==="undefined") return;
+  if(typeof DeviceOrientationEvent.requestPermission==="function"){
+    let asked=false;
+    const ask=()=>{
+      if(asked) return;
+      asked=true;
+      DeviceOrientationEvent.requestPermission().then(s=>{
+        if(s==="granted") armOrientation();
+      }).catch(()=>{});
+    };
+    addEventListener("touchend",ask,{passive:true,once:true});
+    addEventListener("click",ask,{once:true});
+  }else{
+    armOrientation();
+  }
+})();
 
 /* inventario */
 $("#catalogo").innerHTML=motosVenta.map(m=>`<article class="mcard">
