@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://compraventala65.com/sitemap.xml
+Sitemap: https://santyjaramve.github.io/compraventa-la-65/sitemap.xml
