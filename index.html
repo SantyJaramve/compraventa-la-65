@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compraventa La 65 | Compra y venta de motos en Medellín y Colombia</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="description" content="Compraventa La 65: compra inmediata de motocicletas en Medellín y toda Colombia. Recogemos 24/7, con o sin traspaso, 100% legal. Cotiza tu moto por WhatsApp.">
+<meta name="keywords" content="compraventa de motos Medellín, comprar moto usada Medellín, vender moto Medellín, compra de motos Colombia, motos usadas Medellín, traspaso de moto">
+<meta name="robots" content="index, follow">
+<meta name="geo.region" content="CO-ANT">
+<meta name="geo.placename" content="Medellín">
+<meta name="geo.position" content="6.2442;-75.5812">
+<meta name="ICBM" content="6.2442, -75.5812">
+<link rel="canonical" href="https://compraventala65.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compraventa La 65 | Compra y venta de motos en Medellín">
+<meta property="og:description" content="Compra inmediata de motocicletas en Medellín y toda Colombia. Recogemos 24/7, con o sin traspaso, 100% legal.">
+<meta property="og:image" content="logo.png">
+<meta property="og:locale" content="es_CO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compraventa La 65 | Compra y venta de motos en Medellín">
+<meta name="twitter:description" content="Compra inmediata de motocicletas en Medellín y toda Colombia. Recogemos 24/7, con o sin traspaso, 100% legal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090d;--s1:#0e131b;--s2:#161d28;--line:#222c3b;--ink:#eaf0f8;--mut:#8793a5;--b:#2f6bff;--ice:#8fc2ff;color-scheme:dark;
+--hd:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--tx:"Instrument Sans",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;height:auto}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--tx);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--hd);font-weight:900;line-height:.92;letter-spacing:.005em;text-transform:uppercase}
+h2{font-size:clamp(2.6rem,6vw,4.8rem)}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--b),var(--ice));transform:scaleX(0);transform-origin:left;z-index:60}
+#glow{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(420px circle at var(--x,50%) var(--y,30%),rgba(47,107,255,.13),transparent 70%)}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;transition:.35s;padding:18px 0}
+nav.s{background:rgba(7,9,13,.78);backdrop-filter:blur(14px);padding:10px 0;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:var(--hd);font-weight:900;font-size:1.7rem;letter-spacing:.02em;display:flex;align-items:baseline;gap:8px;text-transform:uppercase}
+.logo b{color:var(--b);font-size:2.2rem}
+.logo img{height:64px;width:auto;display:block}
+.links{display:flex;gap:30px;font-weight:500;font-size:.95rem;color:var(--mut)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:100px;font-weight:600;font-size:.95rem;border:1px solid var(--line);transition:.3s;cursor:pointer;background:none;color:var(--ink);font-family:inherit}
+.btn.p{background:var(--b);border-color:var(--b);box-shadow:0 10px 40px -10px var(--b)}
+.btn.p:hover{background:var(--ice);color:#06101f;border-color:var(--ice);transform:translateY(-2px)}
+.btn:not(.p):hover{border-color:var(--ice);color:var(--ice)}
+.btn.sm{padding:10px 18px;font-size:.85rem}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 14px;font-size:1.1rem;cursor:pointer;font-family:inherit}
+.mpanel{display:none;position:fixed;top:64px;left:0;right:0;z-index:49;background:rgba(7,9,13,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);flex-direction:column;padding:18px 20px;gap:14px}
+.mpanel.open{display:flex}
+.mpanel a{color:var(--mut);font-weight:500;padding:8px 0}
+.mpanel a:hover{color:var(--ink)}
+@media(max-width:820px){.links{display:none}.menu{display:inline-grid}}
+
+/* HERO */
+#hero{position:relative;min-height:100svh;display:grid;align-items:end;padding:120px 0 60px;overflow:hidden;isolation:isolate}
+.n65{position:absolute;right:-3vw;top:8%;font-family:var(--hd);font-weight:900;font-size:clamp(260px,46vw,720px);line-height:.8;z-index:-1;color:transparent;-webkit-text-stroke:2px #243248;user-select:none;transition:transform .2s ease-out}
+.n65::after{content:"65";position:absolute;inset:0;-webkit-text-stroke:0;background:linear-gradient(100deg,transparent 0 30%,rgba(47,107,255,.5) 50%,transparent 70% 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 5s 1.6s ease-in-out infinite}
+@keyframes sweep{from{background-position:130% 0}to{background-position:-60% 0}}
+.road{position:absolute;left:0;right:0;bottom:21%;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 40px,transparent 40px 90px);z-index:-1;animation:road .7s linear 3 forwards}
+@keyframes road{to{background-position:-90px 0}}
+.rider{position:absolute;bottom:calc(21% - 4px);right:6vw;width:min(500px,66vw);height:auto;color:var(--ice);z-index:2;animation:ride 1.9s cubic-bezier(.12,.8,.2,1) both}
+@keyframes ride{from{transform:translateX(-120vw);filter:blur(10px)}60%{filter:blur(2px)}to{transform:none;filter:none}}
+.streak{position:absolute;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--ice));opacity:0;animation:str 1.5s ease-out both}
+@keyframes str{0%{opacity:0;transform:translateX(-60vw)}30%{opacity:.8}100%{opacity:0;transform:translateX(30vw)}}
+.hero-t{position:relative;z-index:3;max-width:760px;animation:up .9s 1.5s both;transition:transform .4s ease,opacity .4s ease}
+.rider{transition:transform .4s ease,opacity .4s ease}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(3rem,8.6vw,7.4rem)}
+h1 span{display:block;-webkit-text-stroke:2px var(--ice);color:transparent}
+.hero-t p{margin:26px 0 34px;color:var(--mut);max-width:560px;font-size:1.1rem}
+.slogan{font-family:var(--hd);font-weight:900;font-size:clamp(1.4rem,3vw,2.2rem);text-transform:uppercase;letter-spacing:.04em;color:var(--ice);margin:0 0 24px;text-shadow:0 0 18px rgba(143,194,255,.35)}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:100px;border:1px solid var(--line);background:var(--s1);color:var(--mut);font-size:.85rem;margin-bottom:18px}
+.badge b{color:var(--ice)}
+@media(max-width:900px){.rider{right:-4vw;bottom:calc(30% - 4px)}#hero{padding-bottom:40px}.road{bottom:30%}}
+
+/* MARQUEE */
+.mq{border-block:1px solid var(--line);background:var(--s1);overflow:hidden;padding:20px 0}
+.mq div{display:flex;width:max-content;animation:mq 34s linear infinite}
+.mq div{will-change:transform}
+.mq span{font:900 2.2rem/1 var(--hd);text-transform:uppercase;padding-right:60px;color:#2a3548;display:flex;align-items:center;gap:60px}
+.mq span::after{content:"";width:10px;height:10px;background:var(--b);transform:skewX(-20deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* BENEFICIOS */
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-block:90px}
+.benefits div{background:var(--bg);padding:30px 22px}
+.benefits b{display:block;font:900 clamp(2rem,4vw,3rem)/1 var(--hd);color:var(--ink);margin-bottom:6px}
+.benefits p{color:var(--mut);font-size:.92rem}
+@media(max-width:720px){.benefits{grid-template-columns:1fr 1fr}}
+
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:40px 0 80px}
+.vcard{background:linear-gradient(160deg,var(--s2),var(--s1));border:1px solid var(--line);border-radius:6px 28px 6px 28px;padding:26px 24px}
+.vcard h3{font-size:1.5rem;margin-bottom:8px;color:var(--ink)}
+.vcard p{color:var(--mut);font-size:.95rem}
+@media(max-width:860px){.values{grid-template-columns:1fr}}
+
+/* INVENTARIO / CATÁLOGO */
+section{padding:50px 0 80px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:36px}
+.head p{max-width:380px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.mcard{position:relative;background:linear-gradient(160deg,var(--s2),var(--s1));border:1px solid var(--line);border-radius:6px 28px 6px 28px;padding:18px 20px 22px;overflow:hidden;transition:border-color .3s}
+.mcard:hover{border-color:var(--b)}
+.mmedia{aspect-ratio:9/16;max-height:360px;background:var(--s1);border-radius:10px;overflow:hidden;display:grid;place-items:center;margin-bottom:14px;border:1px solid var(--line)}
+.mmedia img{width:100%;height:100%;object-fit:cover}
+.mmedia .ph{color:var(--mut);font-size:.9rem;text-align:center;padding:10px}
+.mcard .tag{display:inline-block;font-size:.78rem;color:var(--mut);margin-bottom:6px}
+.mcard .tag i{font-style:normal;color:var(--ice)}
+.mcard h3{font-size:1.6rem;margin-bottom:4px}
+.mcard .modelo{color:var(--mut);font-size:.9rem;margin-bottom:14px}
+.mcard .price{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mcard .price b{font:900 1.5rem var(--hd);letter-spacing:.02em}
+.mcard .price a{width:auto;padding:10px 16px;border-radius:100px}
+
+/* VENDE */
+#vende{background:var(--s1);border-block:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.steps{position:relative;margin-top:36px;padding-left:34px;display:grid;gap:30px}
+.steps::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.steps::after{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--b),var(--ice));transform-origin:top;transform:scaleY(var(--p,0))}
+.steps div{position:relative;color:var(--mut)}
+.steps div::before{content:"";position:absolute;left:-34px;top:7px;width:16px;height:16px;border-radius:50%;background:var(--s1);border:2px solid var(--line);transition:.4s}
+.steps div.on::before{background:var(--b);border-color:var(--ice);box-shadow:0 0 18px var(--b)}
+.steps h3{font-size:1.6rem;color:var(--ink);margin-bottom:4px}
+form{background:var(--bg);border:1px solid var(--line);border-radius:6px 28px 6px 28px;padding:30px;display:grid;gap:16px}
+form h3{font-size:2rem}
+label{font-size:.85rem;color:var(--mut);display:grid;gap:6px}
+input,select,textarea{background:var(--s1);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:13px 14px;font:inherit;transition:.25s;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b);box-shadow:0 0 0 4px rgba(47,107,255,.2)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:860px){.two{grid-template-columns:1fr;gap:40px}}
+@media(max-width:520px){.r2{grid-template-columns:1fr}.wrap{width:calc(100% - 28px)}}
+
+/* FAQ */
+.faq{display:grid;gap:14px;margin-top:30px}
+.faq details{background:var(--s1);border:1px solid var(--line);border-radius:6px 20px 6px 20px;padding:18px 22px;transition:border-color .3s}
+.faq details[open]{border-color:var(--b)}
+.faq summary{cursor:pointer;font-weight:600;color:var(--ink);font-size:1.05rem;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--ice);font-size:1.4rem;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--mut);margin-top:12px;font-size:.95rem}
+
+/* CONTACTO */
+.zones{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 50px}
+.zones span{font:900 clamp(1.6rem,4vw,2.6rem)/1 var(--hd);text-transform:uppercase;padding:14px 26px;border:1px solid var(--line);border-radius:100px;transition:.3s;cursor:default}
+.zones span:hover{background:var(--b);border-color:var(--b);transform:translateY(-4px) skewX(-6deg)}
+.final{position:relative;overflow:hidden;border-radius:6px 40px 6px 40px;padding:clamp(34px,6vw,80px);background:linear-gradient(120deg,#0d1a3a,#0a0f1a 60%);border:1px solid var(--line)}
+.final::after{content:"65";position:absolute;right:-20px;bottom:-90px;font:900 20rem/1 var(--hd);color:rgba(47,107,255,.1);pointer-events:none}
+.final h2{max-width:720px;margin-bottom:24px}
+.final p{color:var(--mut);margin-bottom:30px;max-width:460px}
+.social{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.social a{padding:12px 20px;border-radius:100px;border:1px solid var(--line);font-weight:600;font-size:.9rem;transition:.3s}
+.social a:hover{border-color:var(--ice);color:var(--ice)}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mut);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.slogan-foot{font-family:var(--hd);font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:var(--ice)}
+.wa{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:55;width:60px;height:60px;border-radius:50%;background:var(--b);display:grid;place-items:center;box-shadow:0 10px 40px -6px var(--b);transition:.3s}
+.wa:hover{transform:scale(1.1) rotate(-8deg);background:var(--ice)}
+.wa::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--b);animation:pulse 2.4s infinite}
+@keyframes pulse{to{transform:scale(1.7);opacity:0}}
+.wa svg{width:28px;fill:#fff}.wa:hover svg{fill:#06101f}
+/* Reveal on scroll */
+.reveal{opacity:0;transform:translateX(-48px);transition:opacity .9s ease,transform .9s ease;will-change:opacity,transform}
+.reveal.right{transform:translateX(48px)}
+.reveal.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*:not(.reveal):not(.hero-t):not(.rider):not(.mq):not(.mq div){animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.rider{transform:none}.reveal,.hero-t,.rider{transition:opacity .9s ease,transform .9s ease !important}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Compraventa La 65",
+  "description": "Compra inmediata de motocicletas en Medellín y toda Colombia. Recogemos 24/7, con o sin traspaso, 100% legal.",
+  "telephone": "+57 301 196 1332",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Carrera 65",
+    "addressLocality": "Medellín",
+    "addressRegion": "Antioquia",
+    "addressCountry": "CO"
+  },
+  "areaServed": "Colombia",
+  "url": "https://compraventala65.com/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"¿Qué necesito para vender mi moto?","acceptedAnswer":{"@type":"Answer","text":"Los datos básicos: marca y referencia, modelo (año), ciudad y el estado de los documentos/traspaso. Nosotros te guiamos en el resto del proceso."}},
+    {"@type":"Question","name":"¿Compran motos sin traspaso?","acceptedAnswer":{"@type":"Answer","text":"Sí. Compramos con o sin traspaso, manteniendo siempre la legalidad: verificamos antecedentes y documentación para garantizar una operación segura y motos 100% legales."}},
+    {"@type":"Question","name":"¿Cómo es el proceso de pago y recogida?","acceptedAnswer":{"@type":"Answer","text":"Recogemos tu moto 24/7 en cualquier parte de Colombia. Una vez acordado el precio y firmados los documentos, realizamos el pago por transferencia a tu cuenta de forma inmediata."}}
+  ]
+}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="moto" viewBox="0 0 300 150">
+<g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<g class="whl"><circle cx="62" cy="106" r="34"/><circle cx="62" cy="106" r="9"/><path d="M62 72v68M28 106h68M38 82l48 48M86 82l-48 48" stroke-width="1.5" opacity=".6"/></g>
+<g class="whl"><circle cx="240" cy="106" r="34"/><circle cx="240" cy="106" r="9"/><path d="M240 72v68M206 106h68M216 82l48 48M264 82l-48 48" stroke-width="1.5" opacity=".6"/></g>
+<path d="M62 106 100 72h62l30-24h30l18 58M192 48l16-12 14 2M104 72l-22-6h-22M118 72l-8 22h56l-4-22" />
+<path d="M112 70c16-22 44-20 60 0z" fill="currentColor" fill-opacity=".25"/>
+<path d="M214 66l-4 10M240 106l-18-58" opacity=".7"/>
+<path d="M172 98l50 6" stroke-width="7" opacity=".5"/>
+</g></symbol>
+</svg>
+<div id="bar"></div><div id="glow"></div>
+
+<nav id="nav"><div class="wrap">
+<a class="logo" href="#top" aria-label="Compraventa La 65"><img src="logo.png" alt="Compraventa La 65"></a>
+<div class="links" id="links"><a href="#comprar">Comprar</a><a href="#vende">Vender</a><a href="#beneficios">Beneficios</a><a href="#faq">FAQ</a><a href="#contacto">Contacto</a></div>
+<button class="menu" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+<a class="btn p" data-wa="Hola, quiero información sobre una moto">Escríbenos</a>
+</div></nav>
+<div class="mpanel" id="mpanel"><a href="#comprar">Comprar</a><a href="#vende">Vender</a><a href="#beneficios">Beneficios</a><a href="#faq">FAQ</a><a href="#contacto">Contacto</a></div>
+
+<header id="hero"><span id="top"></span>
+<div class="n65" id="n65" aria-hidden="true">65</div>
+<div class="road"></div>
+<i class="streak" style="bottom:36%;left:8%;width:240px;animation-delay:.1s"></i>
+<i class="streak" style="bottom:30%;left:20%;width:320px;animation-delay:.25s"></i>
+<i class="streak" style="bottom:25%;left:4%;width:200px;animation-delay:.4s"></i>
+<img class="rider" id="rider" src="imgma.png" alt="" aria-hidden="true">
+<div class="wrap"><div class="hero-t">
+<span class="badge"><b>+38.000</b> seguidores en Facebook</span>
+<h1>Compramos tu moto<br><span>hoy mismo</span></h1>
+<p>Compra inmediata de motocicletas en Medellín y toda Colombia. Recogemos 24/7 en cualquier ciudad o municipio. Con o sin traspaso, siempre 100% legal.</p>
+<p class="slogan">ñervos benditos ñervos</p>
+<div class="cta">
+<a class="btn p" data-wa="Hola, quiero cotizar mi moto. ¿Me pueden ayudar?">Cotizar mi moto</a>
+<a class="btn" href="#comprar">Ver motos disponibles</a>
+</div>
+</div></div>
+</header>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<main class="wrap">
+<div class="benefits" id="beneficios">
+<div><b>24/7</b><p>Atención y recogida todos los días, a cualquier hora.</p></div>
+<div><b>Nacional</b><p>Recogemos en cualquier parte de Colombia.</p></div>
+<div><b>+38K</b><p>Seguidores que respaldan nuestro trabajo.</p></div>
+<div><b>100%</b><p>Procesos legales y verificados.</p></div>
+</div>
+</main>
+
+<section id="beneficios2"><div class="wrap">
+<div class="head"><h2>¿Por qué elegir<br>La 65?</h2><p>Compramos todo tipo de motos, sin importar cilindraje o gama, y te acompañamos en todo el proceso.</p></div>
+<div class="values">
+<div class="vcard"><h3>Compra inmediata</h3><p>Te damos una oferta clara y pagamos de forma rápida. Sin vueltas ni letras pequeñas.</p></div>
+<div class="vcard"><h3>Recogida a domicilio</h3><p>Vamos por tu moto donde estés, en cualquier ciudad o municipio de Colombia, las 24 horas.</p></div>
+<div class="vcard"><h3>Con o sin traspaso</h3><p>Flexibilidad en los trámites. Siempre garantizamos motos 100% legales y documentación en regla.</p></div>
+<div class="vcard"><h3>Verificación legal</h3><p>Revisamos antecedentes y documentos para que la operación sea segura para ambas partes.</p></div>
+<div class="vcard"><h3>Venta de usadas</h3><p>Exhibimos inventario disponible para que encuentres la moto que buscas.</p></div>
+<div class="vcard"><h3>Respaldo social</h3><p>Más de 38.000 seguidores en Facebook confían en nuestro trabajo.</p></div>
+</div>
+</div></section>
+
+<section id="comprar"><div class="wrap">
+<div class="head"><h2>Motos en venta<br>esta semana</h2><p>Toca "Me interesa" y te respondemos por WhatsApp. Si no ves la que buscas, la conseguimos.</p></div>
+<div class="grid" id="catalogo"></div>
+</div></section>
+
+<section id="vende"><div class="wrap two">
+<div><h2>Vendes hoy,<br>cobras hoy</h2>
+<div class="steps" id="steps">
+<div><h3>Cuéntanos de tu moto</h3>Marca, año y ciudad. Te respondemos por WhatsApp en minutos.</div>
+<div><h3>Peritaje y recogida</h3>Vamos por tu moto donde estés, a cualquier hora y en cualquier parte del país.</div>
+<div><h3>Oferta en firme</h3>Te damos un precio claro. Si aceptas, nosotros hacemos el traspaso o la gestión acordada.</div>
+<div><h3>Pago inmediato</h3>Transferencia a tu cuenta apenas se firman los documentos.</div>
+</div></div>
+<form id="sell"><h3>Cotiza tu moto</h3>
+<label>Marca y referencia<input name="marca" required placeholder="Yamaha FZ 2.0"></label>
+<div class="r2">
+<label>Modelo (año)<input name="anio" required placeholder="2021"></label>
+<label>Ciudad<input name="ciudad" required placeholder="Medellín"></label>
+</div>
+<label>Estado de documentos / traspaso<select name="docs"><option>Con traspaso</option><option>Sin traspaso</option><option>En trámite</option><option>No sé</option></select></label>
+<label>Tu nombre<input name="nombre" required placeholder="Nombre completo"></label>
+<label>Tu WhatsApp<input name="tel" inputmode="tel" placeholder="+57..."></label>
+<button class="btn p" type="submit" style="justify-content:center">Enviar por WhatsApp</button></form>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<div class="head"><h2>Preguntas<br>frecuentes</h2><p>Resolvemos las dudas más comunes sobre compra y venta.</p></div>
+<div class="faq">
+<details><summary>¿Qué necesito para vender mi moto?</summary><p>Solo los datos básicos: marca y referencia, modelo (año), ciudad y el estado de los documentos/traspaso. Nosotros te guiamos en el resto del proceso y te damos una oferta clara.</p></details>
+<details><summary>¿Compran motos sin traspaso?</summary><p>Sí. Compramos con o sin traspaso, manteniendo siempre la legalidad: verificamos antecedentes y documentación para garantizar una operación segura y motos 100% legales.</p></details>
+<details><summary>¿Cómo es el proceso de pago y recogida?</summary><p>Recogemos tu moto 24/7 en cualquier parte de Colombia. Una vez acordado el precio y firmados los documentos, realizamos el pago por transferencia a tu cuenta de forma inmediata.</p></details>
+<details><summary>¿Qué tipo de motos compran?</summary><p>Todo tipo de motocicletas, sin importar cilindraje o gama. Si tienes una moto para vender, cotízala con nosotros.</p></details>
+<details><summary>¿Las motos en venta son legales?</summary><p>Sí. Todas las motos pasan por verificación de antecedentes y documentación en regla antes de ponerse a la venta.</p></details>
+</div>
+</div></section>
+
+<section id="contacto"><div class="wrap">
+<h2>Llegamos a todo<br>el país</h2>
+<div class="zones"><span>Medellín</span><span>Bogotá</span><span>Cali</span><span>Barranquilla</span><span>Bucaramanga</span><span>Manizales</span></div>
+<p style="color:var(--mut);max-width:720px;font-size:.95rem">Atendemos en toda el área metropolitana: Laureles, El Poblado, Envigado, Itagüí, Sabaneta, Bello, La Estrella y más. Recogida a domicilio en tu barrio.</p>
+<div class="final"><h2>La 65 queda cerca de ti</h2><p>Escríbenos por WhatsApp, cuéntanos de tu moto y te respondemos en minutos. Atendemos 24/7.</p>
+<div class="cta"><a class="btn p" data-wa="Hola, quiero vender mi moto. ¿Me pueden cotizar?">Hablar por WhatsApp</a><a class="btn" id="tel"></a></div>
+</div></div></section>
+
+<footer><div class="wrap"><span>© 2026 Compraventa La 65. Colombia.</span><span class="slogan-foot">ñervos benditos ñervos</span><span id="dir"></span></div></footer>
+
+<a class="wa" data-wa="Hola, quiero información" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-3.600-.9-3-1.300-4.900-4.400-5-4.600-.2-.2-1.200-1.600-1.200-3s.7-2.100 1-2.400c.2-.3.5-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 1.900c.1.200.1.400 0 .600l-.4.600c-.2.200-.3.400-.1.700.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.7-.1l.9-1.100c.2-.3.400-.2.700-.1l1.800.9c.3.100.5.200.6.300.1.200.1.800-.1 1.500Z"/></svg></a>
+
+<script>
+/* EDITA AQUÍ los datos del negocio */
+const CFG={wa:"573011961332",tel:"+57 301 196 1332",dir:"Atención nacional · Recogida 24/7 en toda Colombia",fb:"https://www.facebook.com/"};
+/* Inventario de motos en venta (desacoplado) */
+const motosVenta=[
+  {ref:"Yamaha FZ 2.0",modelo:"FZ 2.0",anio:2021,precio:9800000,estado:"Disponible",media:"imgma.png"},
+  {ref:"Pulsar NS 200",modelo:"NS 200",anio:2020,precio:10900000,estado:"Disponible",media:""},
+  {ref:"Honda CB 190R",modelo:"CB 190R",anio:2022,precio:12500000,estado:"Reservada",media:""},
+  {ref:"AKT NKD 125",modelo:"NKD 125",anio:2022,precio:4900000,estado:"Disponible",media:""},
+  {ref:"Honda XR 150L",modelo:"XR 150L",anio:2021,precio:7600000,estado:"Disponible",media:""},
+  {ref:"Yamaha NMAX",modelo:"NMAX",anio:2023,precio:13800000,estado:"Disponible",media:""}
+];
+const $=s=>document.querySelector(s),cop=n=>"$"+Math.round(n).toLocaleString("es-CO");
+const wa=t=>`https://wa.me/${CFG.wa}?text=${encodeURIComponent(t)}`;
+document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
+$("#tel").textContent="Llamar "+CFG.tel;$("#tel").href="tel:"+CFG.tel.replace(/\s/g,"");$("#dir").textContent=CFG.dir;
+
+/* marquee */
+const brands=["Yamaha","Honda","AKT","Bajaj","KTM","Suzuki","Kawasaki","Auteco","Victory","TVS","Pulsar","NMAX"];
+$("#mq").innerHTML=[...brands,...brands].map(b=>`<span>${b}</span>`).join("");
+
+/* hero */
+const rider=$("#rider");setTimeout(()=>rider.classList.add("stop"),1800);
+
+/* scroll */
+const nav=$("#nav"),bar=$("#bar"),steps=[...document.querySelectorAll("#steps>div")],st=$("#steps");
+const heroReady={v:false};setTimeout(()=>{heroReady.v=true;onScroll();},2000);
+function onScroll(){const h=document.documentElement;nav.classList.toggle("s",scrollY>40);bar.style.transform=`scaleX(${scrollY/(h.scrollHeight-innerHeight)})`;
+if(st){const r=st.getBoundingClientRect(),p=Math.min(Math.max((innerHeight*.7-r.top)/r.height,0),1);st.style.setProperty("--p",p);steps.forEach((s,i)=>s.classList.toggle("on",p>(i+.3)/steps.length))}
+/* home: desplazamiento lateral + desvanecido al hacer scroll */
+if(heroReady.v){
+  const p=Math.min(scrollY/500,1);
+  const heroT=document.querySelector(".hero-t");
+  const rider=document.querySelector(".rider");
+  const n65=document.querySelector(".n65");
+  if(heroT){heroT.style.transform=`translateX(${-p*90}px)`;heroT.style.opacity=String(1-p);}
+  if(rider){rider.style.transform=`translateX(${p*160}px)`;rider.style.opacity=String(1-p);}
+  if(n65){n65.style.opacity=String(1-p*.75);}
+}}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* reveal on scroll (bidireccional: aparece al entrar, se va al salir) */
+document.querySelectorAll("section").forEach((s,i)=>{s.classList.add("reveal"); if(i%2) s.classList.add("right");});
+document.querySelectorAll(".vcard,.mcard,.benefits > div").forEach((el,i)=>{el.classList.add("reveal"); if(i%2) el.classList.add("right");});
+document.querySelectorAll(".steps > div,.faq details").forEach((el,i)=>{el.classList.add("reveal"); if(i%2) el.classList.add("right");});
+const io2=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting) e.target.classList.add("show");
+  else e.target.classList.remove("show");
+}),{threshold:.15,rootMargin:"0px 0px -60px 0px"});
+document.querySelectorAll(".reveal").forEach(el=>io2.observe(el));
+/* pointer glow */
+const fine=matchMedia("(pointer:fine)").matches;
+const coarse=matchMedia("(pointer:coarse)").matches;
+addEventListener("pointermove",e=>{document.documentElement.style.setProperty("--x",e.clientX+"px");document.documentElement.style.setProperty("--y",e.clientY+"px");
+if(fine && $("#n65"))$("#n65").style.transform=`translate(${(e.clientX/innerWidth-.5)*-30}px,${(e.clientY/innerHeight-.5)*-20}px)`});
+if(coarse){addEventListener("touchmove",e=>{e.preventDefault();const t=e.touches[0];if($("#n65"))$("#n65").style.transform=`translate(${(t.clientX/innerWidth-.5)*-20}px,${(t.clientY/innerHeight-.5)*-15}px)`})}
+
+/* inventario */
+$("#catalogo").innerHTML=motosVenta.map(m=>`<article class="mcard">
+<div class="mmedia">${m.media?`<img src="${m.media}" alt="${m.ref}">`:`<div class="ph">Foto / Video<br>vertical</div>`}</div>
+<span class="tag"><i>${m.estado}</i></span>
+<h3>${m.ref}</h3>
+<p class="modelo">${m.modelo} · ${m.anio}</p>
+<div class="price"><b>${m.precio?cop(m.precio):"Consultar"}</b><a class="btn sm" href="${wa("Hola, me interesa la "+m.ref+" ("+m.modelo+" "+m.anio+"). ¿Está disponible?")}" target="_blank" rel="noopener">Me interesa</a></div>
+</article>`).join("");
+
+/* vender */
+$("#sell").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);
+window.open(wa(`Hola, quiero vender mi moto.\nMarca y referencia: ${f.get("marca")}\nModelo (año): ${f.get("anio")}\nCiudad: ${f.get("ciudad")}\nEstado documentos/traspaso: ${f.get("docs")}\nNombre: ${f.get("nombre")}\nWhatsApp: ${f.get("tel")||"-"}`),"_blank")});
+
+/* menu móvil */
+const menuBtn=$("#menuBtn"),mpanel=$("#mpanel");
+if(menuBtn){menuBtn.addEventListener("click",()=>{const o=mpanel.classList.toggle("open");menuBtn.setAttribute("aria-expanded",o);menuBtn.textContent=o?"✕":"☰"});
+mpanel.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{mpanel.classList.remove("open");menuBtn.textContent="☰";menuBtn.setAttribute("aria-expanded","false")}));}
+</script>
+</body>
+</html>
