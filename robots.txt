@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://compraventala65.com/sitemap.xml
