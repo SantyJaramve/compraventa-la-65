@@ -29,7 +29,7 @@
 :root{--bg:#07090d;--s1:#0e131b;--s2:#161d28;--line:#222c3b;--ink:#eaf0f8;--mut:#8793a5;--b:#2f6bff;--ice:#8fc2ff;color-scheme:dark;
 --hd:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--tx:"Instrument Sans",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px;height:auto}
+html{scroll-behavior:smooth;scroll-padding-top:80px;height:auto;overflow-x:hidden}
 body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--tx);overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;height:auto;display:block}
@@ -72,6 +72,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px
 @keyframes str{0%{opacity:0;transform:translateX(-60vw)}30%{opacity:.8}100%{opacity:0;transform:translateX(30vw)}}
 .hero-t{position:relative;z-index:3;max-width:760px;animation:up .9s 1.5s both;transition:transform .4s ease,opacity .4s ease}
 .rider{transition:transform .4s ease,opacity .4s ease}
+.rider.stop{animation:none}
 @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 h1{font-size:clamp(3rem,8.6vw,7.4rem)}
 h1 span{display:block;-webkit-text-stroke:2px var(--ice);color:transparent}
@@ -179,55 +180,71 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media(max-width:640px){
   .wrap{width:calc(100% - 32px)}
   nav{padding:10px 0}nav.s{padding:8px 0}
-  .logo img{height:50px}
+  .logo img{height:48px}
+  nav .btn.p{padding:10px 15px;font-size:.84rem}
   .btn{padding:12px 20px;font-size:.9rem}
-  .menu{padding:7px 12px;font-size:1rem}
-  .mpanel{top:70px}
-  /* hero */
-  #hero{min-height:auto;padding:104px 0 48px;align-items:start}
-  #hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 0%,rgba(7,9,13,.55) 45%,transparent 78%);z-index:2;pointer-events:none}
-  .n65{font-size:clamp(150px,48vw,280px);top:3%;right:-10vw;opacity:.5}
-  .rider{width:min(300px,72vw);right:-10vw;bottom:auto;top:55%;opacity:.28;z-index:1;pointer-events:none}
-  .road,.streak{display:none}
-  .hero-t{animation:up .9s .4s both}
-  .badge{font-size:.78rem;padding:7px 14px;margin-bottom:14px}
-  h1{font-size:clamp(2.6rem,10.5vw,3.6rem)}
-  .hero-t p{font-size:1rem;margin:18px 0 22px}
-  .slogan{font-size:1.2rem;margin-bottom:18px}
+  .menu{padding:7px 11px;font-size:1rem}
+  .mpanel{top:66px}
+  /* HERO a pantalla completa */
+  #hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:stretch;padding:0;overflow:hidden}
+  #hero .wrap{order:1;width:100%;padding:82px 20px 0;position:relative;z-index:3}
+  .hero-t{max-width:none;padding:0;animation:up .9s .35s both}
+  .badge{font-size:.76rem;padding:7px 14px;margin-bottom:12px}
+  h1{font-size:clamp(2.45rem,11vw,3.4rem);line-height:.9}
+  .hero-t p{font-size:.98rem;line-height:1.55;margin:14px 0 16px}
+  .hero-t p.slogan{font-size:1.15rem;margin:0 0 16px}
   .hero-t .cta{flex-direction:column;gap:10px}
-  .hero-t .cta .btn{width:100%;justify-content:center}
+  .hero-t .cta .btn{width:100%;justify-content:center;padding:13px 18px}
+  .n65{top:15%;bottom:auto;right:auto;left:50%;margin-left:-50vw;width:100vw;text-align:center;font-size:66vw;line-height:.7;opacity:.42;-webkit-text-stroke:2px #2a3a52;z-index:0}
+  .rider{order:2;position:relative;left:auto;right:auto;top:auto;bottom:auto;align-self:center;width:124%;max-width:none;margin:auto 0 -3%;opacity:.95;z-index:1;pointer-events:none;filter:drop-shadow(0 26px 50px rgba(0,0,0,.7))}
+  #hero::before{content:"";position:absolute;left:50%;bottom:-12%;width:150%;height:58%;transform:translateX(-50%);background:radial-gradient(50% 55% at 50% 62%,rgba(47,107,255,.22),transparent 72%);z-index:0;pointer-events:none}
+  #hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,var(--bg) 0%,rgba(7,9,13,.3) 14%,transparent 30%,transparent 78%,rgba(7,9,13,.45) 92%,var(--bg) 100%)}
+  .road,.streak{display:none}
+  /* aparición vertical (sin desplazamiento lateral en móvil) */
+  .reveal,.reveal.right{transform:translateY(26px)}
+  .reveal.show{transform:none}
   /* bloques */
-  .benefits{margin-block:56px}
-  .benefits div{padding:22px 16px}
-  .benefits b{font-size:1.9rem}
-  .benefits p{font-size:.85rem}
-  section{padding:40px 0 60px}
-  h2{font-size:clamp(2.2rem,8.5vw,3.2rem)}
-  .head{margin-bottom:24px;gap:12px}
+  .mq{padding:13px 0}
+  .mq span{font-size:1.55rem;padding-right:40px;gap:40px}
+  .benefits{margin-block:44px}
+  .benefits div{padding:20px 16px}
+  .benefits b{font-size:1.8rem}
+  .benefits p{font-size:.82rem;line-height:1.45}
+  section{padding:34px 0 56px}
+  h2{font-size:clamp(2.1rem,9vw,3rem)}
+  .head{margin-bottom:22px;gap:10px}
   .head p{max-width:none;font-size:.95rem}
-  .values{gap:14px;margin:28px 0 56px}
-  .vcard{padding:22px 20px}
-  /* catálogo */
-  .grid{grid-template-columns:1fr;gap:16px}
-  .mmedia{aspect-ratio:4/5;max-height:none}
-  .mcard{padding:16px 18px 20px}
+  .values{gap:12px;margin:24px 0 48px}
+  .vcard{padding:20px 18px}
+  /* catálogo compacto (tipo app) */
+  .grid{grid-template-columns:1fr;gap:14px}
+  .mcard{display:grid;grid-template-columns:104px 1fr;column-gap:14px;row-gap:2px;align-items:start;padding:14px}
+  .mmedia{grid-row:1/5;grid-column:1;width:104px;height:auto;min-height:104px;aspect-ratio:auto;max-height:none;margin:0;border-radius:12px;align-self:stretch}
+  .mcard .tag,.mcard h3,.mcard .modelo,.mcard .price{grid-column:2}
+  .mcard h3{font-size:1.35rem;margin:0}
+  .mcard .modelo{margin:0 0 6px}
+  .mcard .price{margin:0}
+  .mcard .price b{font-size:1.25rem}
+  .mcard .price a{padding:8px 14px;font-size:.8rem}
+  .mmedia .ph b{display:block;font:900 2.2rem/1 var(--hd);color:transparent;-webkit-text-stroke:1.5px #2a3a52}
+  .mmedia .ph span{display:block;margin-top:4px;font-size:.62rem;line-height:1.3;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
   /* vende */
-  .two{gap:32px}
-  form{padding:22px}
-  form h3{font-size:1.7rem}
-  .steps{padding-left:28px;gap:24px}
+  .two{gap:28px}
+  form{padding:20px}
+  form h3{font-size:1.6rem}
+  .steps{padding-left:28px;gap:22px}
   .steps div::before{left:-28px}
-  .steps h3{font-size:1.4rem}
+  .steps h3{font-size:1.35rem}
   /* contacto */
-  .zones{gap:8px;margin:22px 0 36px}
-  .zones span{font-size:1.25rem;padding:10px 16px}
-  .final{padding:28px 22px;border-radius:6px 28px 6px 28px}
-  .final h2{font-size:2.1rem}
+  .zones{gap:8px;margin:20px 0 32px}
+  .zones span{font-size:1.15rem;padding:9px 15px}
+  .final{padding:26px 20px;border-radius:6px 26px 6px 26px}
+  .final h2{font-size:2rem}
   .final p{font-size:.95rem}
   .final .cta{flex-direction:column}
   .final .cta .btn{width:100%;justify-content:center}
   footer .wrap{flex-direction:column;gap:6px;align-items:flex-start}
-  .faq details{padding:16px 18px}
+  .faq details{padding:15px 17px}
   .faq summary{font-size:1rem}
   .wa{width:54px;height:54px}
   .wa svg{width:25px}
@@ -434,7 +451,7 @@ if(coarse){addEventListener("touchmove",e=>{const t=e.touches[0];if(t&&$("#n65")
 
 /* inventario */
 $("#catalogo").innerHTML=motosVenta.map(m=>`<article class="mcard">
-<div class="mmedia">${m.media?`<img src="${m.media}" alt="${m.ref}">`:`<div class="ph">Foto / Video<br>vertical</div>`}</div>
+<div class="mmedia">${m.media?`<img src="${m.media}" alt="${m.ref}">`:`<div class="ph"><b>65</b><span>Foto por WhatsApp</span></div>`}</div>
 <span class="tag"><i>${m.estado}</i></span>
 <h3>${m.ref}</h3>
 <p class="modelo">${m.modelo} · ${m.anio}</p>
