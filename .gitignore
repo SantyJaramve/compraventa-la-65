@@ -5,3 +5,6 @@ admin/secure/auth.php
 assets/motos/*
 !assets/motos/.htaccess
 !assets/motos/.gitkeep
+
+# Paquete listo para subir al hosting
+compraventa-la-65-hosting.zip
