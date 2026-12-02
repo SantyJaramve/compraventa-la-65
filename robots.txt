@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /compraventa-la-65/admin.html
 
 Sitemap: https://santyjaramve.github.io/compraventa-la-65/sitemap.xml

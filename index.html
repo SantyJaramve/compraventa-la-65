@@ -311,10 +311,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <i class="streak" style="bottom:25%;left:4%;width:200px;animation-delay:.4s"></i>
 <img class="rider" id="rider" src="imgma.png" alt="" aria-hidden="true">
 <div class="wrap"><div class="hero-t">
-<span class="badge"><b>+38.000</b> seguidores en Facebook</span>
-<h1>Compramos tu moto<br><span>hoy mismo</span></h1>
-<p>Compra inmediata de motocicletas en Medellín y toda Colombia. Recogemos 24/7 en cualquier ciudad o municipio. Con o sin traspaso, siempre 100% legal.</p>
-<p class="slogan">ñervos benditos ñervos</p>
+<span class="badge" id="cBadge"><b>+38.000</b> seguidores en Facebook</span>
+<h1 id="cTitulo">Compramos tu moto<br><span>hoy mismo</span></h1>
+<p id="cHeroText">Compra inmediata de motocicletas en Medellín y toda Colombia. Recogemos 24/7 en cualquier ciudad o municipio. Con o sin traspaso, siempre 100% legal.</p>
+<p class="slogan" id="cSlogan">ñervos benditos ñervos</p>
 <div class="cta">
 <a class="btn p" data-wa="Hola, quiero cotizar mi moto. ¿Me pueden ayudar?">Cotizar mi moto</a>
 <a class="btn" href="#comprar">Ver motos disponibles</a>
@@ -389,7 +389,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <div class="cta"><a class="btn p" data-wa="Hola, quiero vender mi moto. ¿Me pueden cotizar?">Hablar por WhatsApp</a><a class="btn" id="tel"></a></div>
 </div></div></section>
 
-<footer><div class="wrap"><span>© 2026 Compraventa La 65. Colombia.</span><span class="slogan-foot">ñervos benditos ñervos</span><span id="dir"></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Compraventa La 65. Colombia.</span><span class="slogan-foot" id="cSloganFoot">ñervos benditos ñervos</span><span id="dir"></span></div></footer>
 
 <a class="wa" data-wa="Hola, quiero información" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-3.600-.9-3-1.300-4.900-4.400-5-4.600-.2-.2-1.200-1.600-1.200-3s.7-2.100 1-2.400c.2-.3.5-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 1.900c.1.200.1.400 0 .600l-.4.600c-.2.200-.3.400-.1.700.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.7-.1l.9-1.100c.2-.3.400-.2.700-.1l1.800.9c.3.100.5.200.6.300.1.200.1.800-.1 1.500Z"/></svg></a>
 
@@ -397,7 +397,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 /* EDITA AQUÍ los datos del negocio */
 const CFG={wa:"573011961332",tel:"+57 301 196 1332",dir:"Atención nacional · Recogida 24/7 en toda Colombia",fb:"https://www.facebook.com/"};
 /* Inventario de motos en venta (desacoplado) */
-const motosVenta=[
+let motosVenta=[
   {ref:"Yamaha FZ 2.0",modelo:"FZ 2.0",anio:2021,precio:9800000,estado:"Disponible",media:"imgma.png"},
   {ref:"Pulsar NS 200",modelo:"NS 200",anio:2020,precio:10900000,estado:"Disponible",media:""},
   {ref:"Honda CB 190R",modelo:"CB 190R",anio:2022,precio:12500000,estado:"Reservada",media:""},
@@ -406,9 +406,22 @@ const motosVenta=[
   {ref:"Yamaha NMAX",modelo:"NMAX",anio:2023,precio:13800000,estado:"Disponible",media:""}
 ];
 const $=s=>document.querySelector(s),cop=n=>"$"+Math.round(n).toLocaleString("es-CO");
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const wa=t=>`https://wa.me/${CFG.wa}?text=${encodeURIComponent(t)}`;
-document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
-$("#tel").textContent="Llamar "+CFG.tel;$("#tel").href="tel:"+CFG.tel.replace(/\s/g,"");$("#dir").textContent=CFG.dir;
+function syncLinks(){
+  document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
+  const tl=$("#tel");if(tl){tl.textContent="Llamar "+CFG.tel;tl.href="tel:"+CFG.tel.replace(/\s/g,"");}
+  const dr=$("#dir");if(dr)dr.textContent=CFG.dir;
+}
+function applyContenido(c){
+  const set=(sel,val)=>{const el=$(sel);if(el&&val!=null)el.textContent=val;};
+  set("#cHeroText",c.heroTexto);
+  set("#cSlogan",c.slogan);
+  set("#cSloganFoot",c.slogan);
+  if(c.seguidores){const b=$("#cBadge");if(b)b.innerHTML=`<b>${esc(c.seguidores)}</b> seguidores en Facebook`;}
+  if(c.titulo1!=null||c.titulo2!=null){const h=$("#cTitulo");if(h)h.innerHTML=`${esc(c.titulo1||"Compramos tu moto")}<br><span>${esc(c.titulo2||"hoy mismo")}</span>`;}
+}
+syncLinks();
 
 /* marquee */
 const brands=["Yamaha","Honda","AKT","Bajaj","KTM","Suzuki","Kawasaki","Auteco","Victory","TVS","Pulsar","NMAX"];
@@ -510,13 +523,20 @@ function armOrientation(){
 })();
 
 /* inventario */
-$("#catalogo").innerHTML=motosVenta.map(m=>`<article class="mcard">
-<div class="mmedia">${m.media?`<img src="${m.media}" alt="${m.ref}">`:`<div class="ph"><b>65</b><span>Foto por WhatsApp</span></div>`}</div>
-<span class="tag"><i>${m.estado}</i></span>
-<h3>${m.ref}</h3>
-<p class="modelo">${m.modelo} · ${m.anio}</p>
+function renderCatalogo(){
+  const el=$("#catalogo");if(!el)return;
+  el.innerHTML=(motosVenta||[]).map(m=>{
+    const extra=[m.km?m.km+" km":"",m.ciudad||""].filter(Boolean).join(" · ");
+    return `<article class="mcard">
+<div class="mmedia">${m.media?`<img src="${esc(m.media)}" alt="${esc(m.ref)}" loading="lazy">`:`<div class="ph"><b>65</b><span>Foto por WhatsApp</span></div>`}</div>
+<span class="tag"><i>${esc(m.estado||"Disponible")}</i></span>
+<h3>${esc(m.ref)}</h3>
+<p class="modelo">${esc(m.modelo)} · ${esc(m.anio)}${extra?" · "+esc(extra):""}</p>
 <div class="price"><b>${m.precio?cop(m.precio):"Consultar"}</b><a class="btn sm" href="${wa("Hola, me interesa la "+m.ref+" ("+m.modelo+" "+m.anio+"). ¿Está disponible?")}" target="_blank" rel="noopener">Me interesa</a></div>
-</article>`).join("");
+</article>`;
+  }).join("");
+}
+renderCatalogo();
 
 /* vender */
 $("#sell").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);
@@ -526,6 +546,26 @@ window.open(wa(`Hola, quiero vender mi moto.\nMarca y referencia: ${f.get("marca
 const menuBtn=$("#menuBtn"),mpanel=$("#mpanel");
 if(menuBtn){menuBtn.addEventListener("click",()=>{const o=mpanel.classList.toggle("open");menuBtn.setAttribute("aria-expanded",o);menuBtn.textContent=o?"✕":"☰"});
 mpanel.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{mpanel.classList.remove("open");menuBtn.textContent="☰";menuBtn.setAttribute("aria-expanded","false")}));}
+
+/* datos externos editables desde /admin.html */
+(async()=>{
+  try{
+    const r=await fetch("data/contenido.json",{cache:"no-store"});
+    if(r.ok){
+      const c=await r.json();
+      Object.assign(CFG,c);
+      applyContenido(c);
+      syncLinks();
+    }
+  }catch(e){}
+  try{
+    const r=await fetch("data/catalogo.json",{cache:"no-store"});
+    if(r.ok){
+      const m=await r.json();
+      if(Array.isArray(m)){motosVenta=m;renderCatalogo();}
+    }
+  }catch(e){}
+})();
 </script>
 </body>
 </html>

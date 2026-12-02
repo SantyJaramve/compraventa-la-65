@@ -1,0 +1,68 @@
+[
+  {
+    "id": "c1",
+    "ref": "Yamaha FZ 2.0",
+    "modelo": "FZ 2.0",
+    "anio": 2021,
+    "precio": 9800000,
+    "estado": "Disponible",
+    "media": "imgma.png",
+    "km": "",
+    "ciudad": ""
+  },
+  {
+    "id": "c2",
+    "ref": "Pulsar NS 200",
+    "modelo": "NS 200",
+    "anio": 2020,
+    "precio": 10900000,
+    "estado": "Disponible",
+    "media": "",
+    "km": "",
+    "ciudad": ""
+  },
+  {
+    "id": "c3",
+    "ref": "Honda CB 190R",
+    "modelo": "CB 190R",
+    "anio": 2022,
+    "precio": 12500000,
+    "estado": "Reservada",
+    "media": "",
+    "km": "",
+    "ciudad": ""
+  },
+  {
+    "id": "c4",
+    "ref": "AKT NKD 125",
+    "modelo": "NKD 125",
+    "anio": 2022,
+    "precio": 4900000,
+    "estado": "Disponible",
+    "media": "",
+    "km": "",
+    "ciudad": ""
+  },
+  {
+    "id": "c5",
+    "ref": "Honda XR 150L",
+    "modelo": "XR 150L",
+    "anio": 2021,
+    "precio": 7600000,
+    "estado": "Disponible",
+    "media": "",
+    "km": "",
+    "ciudad": ""
+  },
+  {
+    "id": "c6",
+    "ref": "Yamaha NMAX",
+    "modelo": "NMAX",
+    "anio": 2023,
+    "precio": 13800000,
+    "estado": "Disponible",
+    "media": "",
+    "km": "",
+    "ciudad": ""
+  }
+]
