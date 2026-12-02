@@ -1,0 +1,7 @@
+# Datos privados del admin (se crean en el servidor, no se versionan)
+admin/secure/auth.php
+
+# Fotos subidas desde el admin (se guardan en el hosting)
+assets/motos/*
+!assets/motos/.htaccess
+!assets/motos/.gitkeep

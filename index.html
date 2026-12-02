@@ -547,7 +547,23 @@ const menuBtn=$("#menuBtn"),mpanel=$("#mpanel");
 if(menuBtn){menuBtn.addEventListener("click",()=>{const o=mpanel.classList.toggle("open");menuBtn.setAttribute("aria-expanded",o);menuBtn.textContent=o?"✕":"☰"});
 mpanel.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{mpanel.classList.remove("open");menuBtn.textContent="☰";menuBtn.setAttribute("aria-expanded","false")}));}
 
-/* datos externos editables desde /admin.html */
+/* acceso oculto al admin: 5 toques al logo (o Ctrl+Shift+A) */
+(()=>{
+  let taps=[];
+  const go=()=>{location.href="admin/";};
+  const logo=document.querySelector("#nav .logo");
+  if(logo)logo.addEventListener("click",e=>{
+    const now=Date.now();
+    taps=taps.filter(t=>now-t<2500);
+    taps.push(now);
+    if(taps.length>=5){e.preventDefault();taps=[];go();}
+  });
+  addEventListener("keydown",e=>{
+    if(e.ctrlKey&&e.shiftKey&&(e.key==="A"||e.key==="a")){e.preventDefault();go();}
+  });
+})();
+
+/* datos externos editables desde /admin */
 (async()=>{
   try{
     const r=await fetch("data/contenido.json",{cache:"no-store"});
