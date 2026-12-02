@@ -550,7 +550,7 @@ mpanel.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{mpanel.c
 /* acceso oculto al admin: 5 toques al logo (o Ctrl+Alt+A) */
 (()=>{
   let taps=[];
-  const go=()=>{location.href="admin/";};
+  const go=()=>{location.href="admin.php";};
   const logo=document.querySelector("#nav .logo");
   if(logo)logo.addEventListener("click",e=>{
     const now=Date.now();
@@ -563,7 +563,7 @@ mpanel.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{mpanel.c
   });
 })();
 
-/* datos externos editables desde /admin */
+/* datos externos editables desde /admin.php */
 (async()=>{
   try{
     const r=await fetch("data/contenido.json",{cache:"no-store"});
