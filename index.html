@@ -547,7 +547,7 @@ const menuBtn=$("#menuBtn"),mpanel=$("#mpanel");
 if(menuBtn){menuBtn.addEventListener("click",()=>{const o=mpanel.classList.toggle("open");menuBtn.setAttribute("aria-expanded",o);menuBtn.textContent=o?"✕":"☰"});
 mpanel.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{mpanel.classList.remove("open");menuBtn.textContent="☰";menuBtn.setAttribute("aria-expanded","false")}));}
 
-/* acceso oculto al admin: 5 toques al logo (o Ctrl+Shift+A) */
+/* acceso oculto al admin: 5 toques al logo (o Ctrl+Alt+A) */
 (()=>{
   let taps=[];
   const go=()=>{location.href="admin/";};
@@ -559,7 +559,7 @@ mpanel.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{mpanel.c
     if(taps.length>=5){e.preventDefault();taps=[];go();}
   });
   addEventListener("keydown",e=>{
-    if(e.ctrlKey&&e.shiftKey&&(e.key==="A"||e.key==="a")){e.preventDefault();go();}
+    if(e.ctrlKey&&e.altKey&&(e.key==="A"||e.key==="a")){e.preventDefault();go();}
   });
 })();
 

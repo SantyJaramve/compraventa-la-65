@@ -51,7 +51,7 @@ Si al guardar sale un error de permisos, es casi siempre esto.
 El admin **no** aparece en el menú de la web. Se abre así:
 
 - **5 toques seguidos** sobre el logo de la web (arriba a la izquierda), o
-- **Ctrl + Shift + A** en el computador.
+- **Ctrl + Alt + A** en el computador.
 
 También puedes entrar directo a `https://tudominio.com/admin/` y guardarlo en favoritos.
 
